@@ -1,10 +1,10 @@
 /* Un résumé du site en texte simple, pour les IA. Il se met à jour tout seul avec les projets. */
 import {TOUS,META,SITE,DESC,adr} from '../data/site.js';
-export const GET=()=>new Response(`# Maxime Mandin, graphiste à Laval
+export const GET=()=>new Response(`# Maxime Mandin, graphiste en Vendée et à Laval
 
 > ${DESC}
 
-Maxime Mandin est en troisième année de BUT MMI, création numérique, à l'IUT de Laval (Le Mans Université), et en alternance à l'UIMM Mayenne. Il pratique aussi le tir sportif au pistolet en compétition nationale.
+Maxime Mandin est en troisième année de BUT MMI, création numérique, à l'IUT de Laval (Le Mans Université), et en alternance à l'UIMM Mayenne. Il partage son temps entre Laval et le bocage vendéen, du côté de Vendrennes et des Herbiers. Il pratique aussi le tir sportif au pistolet en compétition nationale.
 
 ## Projets
 

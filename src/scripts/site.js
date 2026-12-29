@@ -1,5 +1,5 @@
 import {U,buildM} from '../lib/moteur.js';
-import {P,TOUS as ALL,fam,C,adr,TITRE,TITRE_A} from '../data/site.js';
+import {P,TOUS as ALL,fam,C,adr,titreP,TITRE,TITRE_A} from '../data/site.js';
 import {src,liste,livre,ratio} from '../lib/rendu.js';
 import {inject} from '@vercel/analytics';
 inject();
@@ -251,7 +251,7 @@ function entre(p,src0,img,nom,ga){
   const e=p.m[0][0]===nom?$('.pg'):$('.rw'), r=e.getBoundingClientRect();
   vole(de,r,img,ga,0,560,(q,o)=>{o.firstChild.style.opacity=sm(q*1.6);if(q===1){g.classList.remove('passe');o.classList.add('fini');setTimeout(()=>o.remove(),340)}});
 }
-function entete(i,ab){document.title=i>=0?`${ALL[i].t}, par Maxime Mandin`:ab?TITRE_A:TITRE}
+function entete(i,ab){document.title=i>=0?titreP(ALL[i]):ab?TITRE_A:TITRE}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="/"]');if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;const u=a.getAttribute('href');if(u.startsWith('/viser')||u.startsWith('/img'))return;e.preventDefault();
   if(a.classList.contains('ca')){far=false;abY=0;const p=P.find(p=>p.k===a.dataset.k),m=a.querySelector('img');return entre(p,m,m.currentSrc,C[p.k][0],0)}
   if(a.dataset.p){abY=$('#about').scrollTop;far=true}else if(!a.classList.contains('go')){far=false;abY=0}

@@ -10,8 +10,8 @@ import {entete, accueil, apropos, livre} from '../lib/rendu.js';
 const {titre, desc, chemin, image='/og-image.png', p=null, ab=false, ld=[]} = Astro.props;
 const url = SITE + chemin, img = SITE + image, home = !p && !ab;
 const moi = {'@type':'Person','@id':SITE+'/#maxime',name:'Maxime Mandin',url:SITE+'/',image:SITE+'/img/vs-reve.webp',jobTitle:'Graphiste',email:'maxime@mandinmaxime.fr',
-  description:"Graphiste à Laval, étudiant en BUT MMI et en alternance à l'UIMM Mayenne.",
-  address:{'@type':'PostalAddress',addressLocality:'Laval',addressRegion:'Pays de la Loire',addressCountry:'FR'},
+  description:"Graphiste entre le bocage vendéen et Laval, étudiant en BUT MMI et en alternance à l'UIMM Mayenne.",
+  workLocation:[['Vendrennes','Vendée'],['Les Herbiers','Vendée'],['Laval','Mayenne']].map(([v,d]) => ({'@type':'Place',name:`${v}, ${d}`,address:{'@type':'PostalAddress',addressLocality:v,addressRegion:'Pays de la Loire',addressCountry:'FR'}})),
   affiliation:{'@type':'CollegeOrUniversity',name:'IUT de Laval, Le Mans Université'},worksFor:{'@type':'Organization',name:'UIMM Mayenne'},
   knowsAbout:['Graphisme','Identité visuelle','Affiche','Direction artistique','Motion design','Vidéo','Web design','Tir sportif'],
   sameAs:['https://www.instagram.com/mdn.maxime/','https://www.linkedin.com/in/maxime-mandin']};

@@ -1,6 +1,6 @@
 ---
 import Page from '../../layouts/Page.astro';
-import {TOUS, META, SITE, adr, alt} from '../../data/site.js';
+import {TOUS, META, SITE, adr, alt, titreP} from '../../data/site.js';
 export const getStaticPaths = () => TOUS.map(p => ({params:{slug:META[p.k].s}, props:{p}}));
 const {p} = Astro.props, m = META[p.k], u = SITE + adr(p.k);
 const avec = p.i.filter(([a]) => ['Avec','Image','Son'].includes(a)).flatMap(([,b]) => Array.isArray(b) ? b.filter(x => Array.isArray(x)) : []);
@@ -9,4 +9,4 @@ const ld = [{'@type':'CreativeWork','@id':u,url:u,name:p.t,description:m.d,dateC
   image:p.m.filter(([f]) => !f.startsWith('v-')).map(([f]) => ({'@type':'ImageObject',contentUrl:`${SITE}/img/${f}.webp`,caption:alt(f),creator:{'@id':SITE+'/#maxime'}}))},
   {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Maxime Mandin',item:SITE+'/'},{'@type':'ListItem',position:2,name:p.t,item:u}]}];
 ---
-<Page titre={`${p.t}, par Maxime Mandin`} desc={m.d} chemin={adr(p.k)} image={`/img/og-${p.k}.jpg`} p={p} ld={ld} />
+<Page titre={titreP(p)} desc={m.d} chemin={adr(p.k)} image={`/img/og-${p.k}.jpg`} p={p} ld={ld} />

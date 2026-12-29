@@ -95,3 +95,4 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;co
 #pile,#barre{display:none}
 
 .ax b{font-weight:500;color:var(--ink)}.ax i{font-style:normal}
+.ab p a{border-bottom:1px solid}
