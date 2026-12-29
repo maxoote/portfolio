@@ -191,6 +191,7 @@ function trade(now){
   const u=Math.min(b.width/3,b.height*.8);put(box.querySelector('.tb'),buildM(b.width/u,b.height/u,.3));
   if(now)tw=tw.map((_,j)=>+(j===tj));
   fold(box,tw,tj);
+  if(mobile())box.querySelectorAll('.pu').forEach(v=>slab(v.children[0],v.children[1],40,92,40/1.7,.62,true));
 }
 function pickT(j){if(j===tj)return;tj=j;cancelAnimationFrame(tr);if(still)return trade(true);const a=tw.slice(), t0=performance.now();const f=t=>{const q=io((t-t0)/420);tw=a.map((v,i)=>lerp(v,+(i===tj),q));if(tw[tj]>.999)tw=tw.map((_,i)=>+(i===tj));trade();if(q<1)tr=requestAnimationFrame(f)};tr=requestAnimationFrame(f)}
 $$('#mets .tm').forEach(b=>{b.onclick=()=>pickT(+b.dataset.j)});

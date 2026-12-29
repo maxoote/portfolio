@@ -94,3 +94,5 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;co
 #about .ct a{border-bottom:2px solid;justify-self:start}
 @media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}#a1{height:62vw}}
 #pile,#barre{display:none}
+
+.pu,.mh{display:none}.ax b{font-weight:500;color:var(--ink)}.ax i{font-style:normal}

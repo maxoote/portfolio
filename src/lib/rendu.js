@@ -30,7 +30,9 @@ export function livre(p){
    +door('end','Suivant',nx)+'</div></div>';
 }
 const lien=k=>`<a href="${adr(k)}" data-p="${k}">${k==='graphit'?"Stage chez Graph'it":TOUS.find(p=>p.k===k).t}</a>`;
-export const metiers=()=>`<svg class="tb" aria-hidden="true"><path fill="#0b0b0b"/></svg><div class="tin"><div class="th"><h3>Identité</h3><p>Des logos, des couleurs, des typos, et les règles pour s'en servir. C'est la base, et tout le reste en part.</p><p>${['mue','rcj','maron'].map(lien).join('')}</p></div><div class="ts">${T.map(([t,,,f],j)=>`<button class="tm" data-j="${j}"><span class="tv"><i style="background-image:url(/img/m-${f}.webp)"></i>${noir}</span><span class="tl">${t}</span></button>`).join('')}</div><div class="td">${T.map(([,d,l],j)=>`<div data-j="${j}"><p>${d}</p><p>${l.map(lien).join('')}</p></div>`).join('')}</div></div>`;
+/* Petit M avec une image, seulement sur téléphone */
+const puce=f=>`<span class="pu" aria-hidden="true"><i style="background-image:url(/img/m-${f}.webp)"></i>${noir}</span>`;
+export const metiers=()=>`<svg class="tb" aria-hidden="true"><path fill="#0b0b0b"/></svg><div class="tin"><div class="th">${puce('rcj-ecran')}<h3>Identité</h3><p>Des logos, des couleurs, des typos, et les règles pour s'en servir. C'est la base, et tout le reste en part.</p><p>${['mue','rcj','maron'].map(lien).join('')}</p></div><div class="ts">${T.map(([t,,,f],j)=>`<button class="tm" data-j="${j}"><span class="tv"><i style="background-image:url(/img/m-${f}.webp)"></i>${noir}</span><span class="tl">${t}</span></button>`).join('')}</div><div class="td">${T.map(([t,d,l,f],j)=>`<div data-j="${j}">${puce(f)}<h3 class="mh">${t}</h3><p>${d}</p><p>${l.map(lien).join('')}</p></div>`).join('')}</div></div>`;
 
 /* Le HTML complet des deux parties fixes */
 import {entete,accueil as A,apropos as B} from './morceaux.js';
