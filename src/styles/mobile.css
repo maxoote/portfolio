@@ -13,13 +13,9 @@
   #pile .ph{position:absolute;left:0;right:0;display:grid;gap:6px;font-size:17px;line-height:1.35}#pile .ph u{text-underline-offset:.25em}
   #liste{display:none}
 
-  /* Version B : tout en deux colonnes, chaque image en entier */
-  .vb #roue{display:none}.vb #liste{display:block}.vb #cartes{display:block;columns:2;column-gap:12px}.vb .lg{display:contents}.vb .ca{break-inside:avoid;margin-bottom:24px}.vb .ca .li2{font-size:17px;line-height:1.2;margin-top:8px}.vb .ca .li2 .ph{display:none}
-
-  /* La liste */
-  #liste{padding-top:72px}
-  #fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--g)) 14px;padding:0 var(--g);font-size:17px;gap:0 20px}#fil::-webkit-scrollbar{display:none}#fil button{flex:none;padding:12px 0;white-space:nowrap}
-  #cartes{gap:34px}.ca .li2{font-size:18px;margin-top:10px}.ca .li2 .ph{font-size:16px;margin-top:2px}
+  #ouverture{position:fixed;inset:0;z-index:15}#ouverture .vi{position:absolute;left:0;top:0;display:block;will-change:transform}#ouverture i{display:block;background-size:cover;background-position:center}#ouverture svg{position:absolute;inset:0}
+  #moi,footer{transition:opacity .5s}.prep #moi,.prep footer,#site:has(#pile.attend)>:not(#roue){opacity:0}
+  #pile.attend .vi,.prep #pile .vi,.prep #pile .ph{visibility:hidden}#pile.attend .nm{opacity:var(--n,0)}.prep #pile .nm{opacity:0}
 
   /* Une page projet : l'image d'abord, puis le texte, puis les autres images */
   #book{inset:0;padding:60px 0 0}
@@ -34,8 +30,6 @@
   .pg .son,.lk span{padding:13px 16px;white-space:nowrap}
   #prev,#shut{display:none}#end{width:100%;order:9;padding:64px var(--g) 110px;font-size:26px;gap:16px;justify-items:start;text-align:left}#end>span:last-child{order:-1}
   #barre{position:absolute;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;padding:0 var(--g) env(safe-area-inset-bottom)}#barre button{padding:17px 0;font-size:17px;text-align:center}#barre button:first-child{text-align:left}#barre button:last-child{text-align:right}
-  #choix{position:fixed;z-index:40;bottom:14px;left:50%;translate:-50% 0;display:flex;background:var(--ink);color:#fff}#choix button{padding:11px 16px;white-space:nowrap;color:#aaa}#choix [aria-pressed=true]{color:#fff}
-  body:has(#page.on) #choix,body:has(#about.on) #choix{display:none}
 
   /* À propos */
   #about{padding-top:60px;padding-bottom:60px}#a1{height:64vw}

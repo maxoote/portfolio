@@ -113,9 +113,30 @@ function plie(){
 function deplie(j){if(j===po)return;po=j;cancelAnimationFrame(pr);const a=pw.slice(),t0=performance.now(),D=still?1:420;const f=t=>{const q=io((t-t0)/D);pw=a.map((v,i)=>lerp(v,+(i===j),q));if(t-t0>=D)pw=pw.map((_,i)=>+(i===j));plie();if(t-t0<D)pr=requestAnimationFrame(f)};pr=requestAnimationFrame(f)}
 pl.forEach((li,j)=>li.firstElementChild.addEventListener('click',e=>{if(j!==po){e.preventDefault();e.stopPropagation();deplie(j)}}));
 $$('#barre button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;v?leaf(v):shut()});
-/* Adresse de test seulement : choisir entre les deux versions */
-if(location.hostname!=='mandinmaxime.fr'&&location.hostname!=='www.mandinmaxime.fr'){const d=document.createElement('div');d.id='choix';d.innerHTML='<button>Version A</button><button>Version B</button>';document.body.append(d);let v='A';try{v=sessionStorage.v||'A'}catch{}
-  const set=x=>{v=x;try{sessionStorage.v=x}catch{}document.body.classList.toggle('vb',x==='B');[...d.children].forEach((b,i)=>b.setAttribute('aria-pressed','AB'[i]===x));dispatchEvent(new Event('resize'))};[...d.children].forEach((b,i)=>b.onclick=()=>{if(ou()!=='/')aller('/');scrollTo(0,0);set('AB'[i])});setTimeout(()=>set(v))}
+/* Ouverture sur téléphone : les M sortent en roue, tournent, puis se rangent dans la pile. Un appui ou un défilement passe l'animation. */
+let ouv=null;
+function ouverture(){
+  if(ouv||!mobile()||still||ou()!=='/')return;
+  cancelAnimationFrame(pr);po=0;pw=pw.map(()=>0);plie();pile.classList.add('attend');scrollTo(0,0);
+  const o=document.createElement('div');o.id='ouverture';o.append(...pl.map(l=>{const c=l.querySelector('.vi').cloneNode(true);c.style.top=0;return c}));document.body.append(o);
+  const n8=pl.length, k=1.12, w=92, h=40, cx=innerWidth/2, cy=(innerHeight+60)/2-10, R=Math.min(innerWidth/2-14,230)-w*k/2, t0=performance.now();
+  const but=pl.map(l=>{const b=l.querySelector('.vi').getBoundingClientRect();return [b.left+w/2,b.top+h/2]});
+  const fin=()=>{if(!ouv)return;cancelAnimationFrame(ouv);ouv=null;o.remove();pile.classList.remove('attend');pl.forEach(l=>l.style.removeProperty('--n'));removeEventListener('scroll',vite);removeEventListener('resize',vite);po=-1;deplie(0)};
+  const vite=()=>fin();o.onclick=vite;setTimeout(()=>{addEventListener('scroll',vite,{passive:true});addEventListener('resize',vite)},120);
+  const f=t=>{const T=t-t0, ap=sm(T/350), fan=io((T-150)/1000), tour=io((T-500)/1900);
+    let fini=true;
+    [...o.children].forEach((c,i)=>{
+      const v=io((T-2150-i*70)/850);if(v<1)fini=false;
+      /* l'angle finit à plat, creux à gauche, comme dans la pile */
+      const a=(-90+i*360/n8*fan+tour*180)*Math.PI/180, r=R*lerp(.55,1,fan), px=cx+Math.cos(a)*r, py=cy+Math.sin(a)*r;
+      let d=a*180/Math.PI%360;if(d>180)d-=360;
+      c.style.opacity=ap;c.style.transform=`translate(${lerp(px,but[i][0],v)-w/2}px,${lerp(py,but[i][1],v)-h/2}px) rotate(${d*(1-v)}deg) scale(${lerp(k,1,v)})`;
+      pl[i].style.setProperty('--n',sm((v-.55)/.45));
+    });
+    if(fini)return fin();ouv=requestAnimationFrame(f)};
+  ouv=requestAnimationFrame(f);
+}
+$('#home').addEventListener('click',e=>{if(mobile()&&ou()==='/'){e.preventDefault();e.stopPropagation();ouverture()}});
 
 const lit=(k,on)=>$$(`kbd[data-k="${k}"]`).forEach(b=>b.classList.toggle('hit',on));
 const leaf=d=>{const i=ici();aller(adr((i<n?P[mod(i+d,n)]:P[d>0?0:n-1]).k))};
@@ -245,4 +266,5 @@ $$('[data-go]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();
   if(open||$('#about').classList.contains('on')){back=0;shut();setTimeout(()=>{zoom=0;scrollTo(0,y())},40)}else scrollTo({top:y(),behavior:still?'auto':'smooth'})});
 addEventListener('scroll',kick,{passive:true});addEventListener('popstate',()=>route(false));document.addEventListener('visibilitychange',kick);
 let wd=down();const all=()=>{size();wall();if(open&&(wd!==down()||down())){const i=ici();if(i>=0){const y=book.scrollTop;bind(ALL[i]);if(wd===down()&&y)book.scrollTop=y}}wd=down();cover();draw();kick()};addEventListener('resize',all);document.fonts?.ready.then(all);
-all();route(true);if(location.hash==='#projets'){intro=1;setTimeout(()=>scrollTo(0,mobile()?0:$('#liste').offsetTop),60)}
+all();route(true);if(location.hash!=='#projets')Promise.all([document.fonts?.ready,...P.map(p=>{const i=new Image();i.src=mobile()?'/img/m-'+p.w+'.webp':'';return mobile()?i.decode().catch(()=>{}):0})]).then(()=>{if(scrollY<5)ouverture();document.documentElement.classList.remove('prep')});
+if(location.hash==='#projets'){intro=1;setTimeout(()=>scrollTo(0,mobile()?0:$('#liste').offsetTop),60)}
