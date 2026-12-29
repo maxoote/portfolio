@@ -2,7 +2,7 @@
 /* Un seul grand titre par page : le nom sur l'accueil, le projet ailleurs */
 export const entete=h1=>{const b=h1?'h1':'div';return `<header><${b} class="nom"><a href="/">Maxime Mandin</a></${b}><a id="home" href="/" aria-label="Accueil"><svg viewBox="0 0 317.29 317.29" aria-hidden="true"><path/></svg></a><nav aria-label="Menu"><a href="/#projets" data-go="liste">Projets</a><a href="/a-propos">À propos</a></nav></header>`};
 export const accueil=String.raw`<div id="site">
-<section id="roue" class="side" aria-label="Projets"><canvas id="c" aria-hidden="true"></canvas><ul id="names"></ul>
+<section id="roue" class="side" aria-label="Projets"><canvas id="c" aria-hidden="true"></canvas><ul id="names"></ul><ol id="pile">%PILE%</ol>
 <div class="keys" aria-hidden="true"><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowRight">→</kbd><span>tourner</span><kbd data-k="Enter">Entrée</kbd><span>ouvrir</span></div></section>
 
 <section id="liste" aria-label="Liste des projets"><div id="fil" role="group" aria-label="Trier par métier"></div><div id="cartes">%LISTE%</div></section>

@@ -4,11 +4,17 @@
   header{padding:8px var(--g);mix-blend-mode:normal;color:var(--ink);background:#fff}
   header a{padding-block:10px!important}
 
-  /* La roue : un seul nom, le projet en cours */
-  #names{left:var(--g)!important;right:var(--g);bottom:26px;top:auto;transform:none;text-align:center;font-size:30px;line-height:1.08;letter-spacing:-.022em}
-  #names li{display:none}#names li.on{display:block}
-  #names button{width:100%;white-space:normal;text-align:center;font-weight:500;color:var(--ink)}
-  #names span{display:block;margin:8px auto 0;max-width:20em;font-size:16px;line-height:1.35;letter-spacing:0;font-weight:400;color:var(--soft)}
+  /* Pas de roue : la pile des projets */
+  #roue{height:auto;overflow:visible;padding:70px var(--g) 0}#roue canvas,#names{display:none}
+  #pile{display:block;margin:0;padding:0;list-style:none}
+  #pile li{position:relative;overflow:hidden;height:52px}#pile a{display:block;height:100%}
+  #pile .nm{display:block;padding:11px 104px 11px 0;font-size:21px;line-height:30px;letter-spacing:-.015em;white-space:nowrap;color:var(--soft)}#pile .on .nm{color:var(--ink);font-weight:500}
+  #pile .vi{position:absolute;right:0;display:block}#pile .vi i{display:block;background-size:cover;background-position:center}#pile .vi svg{position:absolute;inset:0}
+  #pile .ph{position:absolute;left:0;right:0;display:grid;gap:6px;font-size:17px;line-height:1.35}#pile .ph u{text-underline-offset:.25em}
+  #liste{display:none}
+
+  /* Version B : tout en deux colonnes, chaque image en entier */
+  .vb #roue{display:none}.vb #liste{display:block}.vb #cartes{display:block;columns:2;column-gap:12px}.vb .lg{display:contents}.vb .ca{break-inside:avoid;margin-bottom:24px}.vb .ca .li2{font-size:17px;line-height:1.2;margin-top:8px}.vb .ca .li2 .ph{display:none}
 
   /* La liste */
   #liste{padding-top:72px}
@@ -26,8 +32,10 @@
   .rw .pg,.rw.solo .pg{flex:var(--r) 1 0;width:auto;height:auto}
   .hd{width:100%;padding:44px var(--g) 18px;font-size:18px}.hd h2{font-size:30px}
   .pg .son,.lk span{padding:13px 16px;white-space:nowrap}
-  #prev,#end{width:50%;order:9;padding:56px 10px 120px;font-size:20px;gap:14px;align-content:start}#prev{order:8}
-  #shut{left:auto;right:var(--g);bottom:calc(16px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;padding:14px 24px}
+  #prev,#shut{display:none}#end{width:100%;order:9;padding:64px var(--g) 110px;font-size:26px;gap:16px;justify-items:start;text-align:left}#end>span:last-child{order:-1}
+  #barre{position:absolute;inset:auto 0 0;z-index:3;display:grid;grid-template-columns:1fr 1fr 1fr;background:#fff;padding:0 var(--g) env(safe-area-inset-bottom)}#barre button{padding:17px 0;font-size:17px;text-align:center}#barre button:first-child{text-align:left}#barre button:last-child{text-align:right}
+  #choix{position:fixed;z-index:40;bottom:14px;left:50%;translate:-50% 0;display:flex;background:var(--ink);color:#fff}#choix button{padding:11px 16px;white-space:nowrap;color:#aaa}#choix [aria-pressed=true]{color:#fff}
+  body:has(#page.on) #choix,body:has(#about.on) #choix{display:none}
 
   /* À propos */
   #about{padding-top:60px;padding-bottom:60px}#a1{height:64vw}

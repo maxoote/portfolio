@@ -17,6 +17,10 @@ export function lignes(mob){
 }
 export const liste=mob=>lignes(mob).map(l=>`<div class="lg" style="--s:${l.reduce((a,p)=>a+C[p.k][1],0)}">${l.map(card).join('')}</div>`).join('');
 const noir='<svg aria-hidden="true"><path fill="#0b0b0b"/></svg>';
+const RW={mue:2.179,rcj:1.85,print:1.5,viser:1.776,anna:2.721,sth:1.414,itw:1.789,maron:1.897,graphit:1.78};
+export const ratio=k=>RW[k];
+/* Téléphone : les huit projets les uns sous les autres, un seul ouvert, avec son image en entier */
+export const pile=()=>P.map(p=>`<li data-k="${p.k}" style="--r:${RW[p.k]}"><a href="${adr(p.k)}"><span class="nm">${p.t}</span><span class="vi"><i style="background-image:url(/img/m-${p.w}.webp)"></i>${noir}</span><span class="ph"><span>${p.g}</span><u>Voir le projet</u></span></a></li>`).join('');
 const door=(id,d,p)=>`<a class="go" id="${id}" href="${adr(p.k)}"><span class="bx"><span class="fr"><i style="background-image:url(${src(p.w,1)})"></i></span>${noir}</span><span><span class="d">${d}</span>${p.t}</span></a>`;
 export function voisins(p){const i=P.indexOf(p),n=P.length;return i<0?[P[0],P[n-1]]:[P[(i+1)%n],P[(i-1+n)%n]]}
 export function livre(p){
@@ -31,5 +35,5 @@ export const metiers=()=>`<svg class="tb" aria-hidden="true"><path fill="#0b0b0b
 /* Le HTML complet des deux parties fixes */
 import {entete,accueil as A,apropos as B} from './morceaux.js';
 export {entete};
-export const accueil=l=>A.replace('%LISTE%',()=>l?liste(false):'');
+export const accueil=l=>A.replace('%LISTE%',()=>l?liste(false):'').replace('%PILE%',pile);
 export const apropos=()=>B.replace('%METIERS%',metiers);

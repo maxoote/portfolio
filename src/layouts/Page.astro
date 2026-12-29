@@ -45,7 +45,7 @@ const json = JSON.stringify({'@context':'https://schema.org','@graph':[moi,site,
 <Fragment set:html={entete(home)} />
 <main>
 <Fragment set:html={accueil(home)} />
-<article id="page" class={p ? 'on' : ''} tabindex="-1" aria-label="Projet"><div id="book" set:html={p ? livre(p) : ''} /><div id="dock" aria-label="Images du projet"></div><button id="shut">Fermer</button><div class="keys" aria-hidden="true"><kbd class="kb" data-k="ArrowUp">↑</kbd><kbd class="kb" data-k="ArrowDown">↓</kbd><span class="kb">défiler</span><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowRight">→</kbd><span class="kb">changer de projet</span><kbd data-k="Escape">Échap</kbd><span>fermer</span></div></article>
+<article id="page" class={p ? 'on' : ''} tabindex="-1" aria-label="Projet"><div id="book" set:html={p ? livre(p) : ''} /><div id="dock" aria-label="Images du projet"></div><button id="shut">Fermer</button><div id="barre"><button data-v="-1">Précédent</button><button data-v="0">Fermer</button><button data-v="1">Suivant</button></div><div class="keys" aria-hidden="true"><kbd class="kb" data-k="ArrowUp">↑</kbd><kbd class="kb" data-k="ArrowDown">↓</kbd><span class="kb">défiler</span><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowRight">→</kbd><span class="kb">changer de projet</span><kbd data-k="Escape">Échap</kbd><span>fermer</span></div></article>
 <Fragment set:html={partie} />
 </main>
 <script>import '../scripts/site.js';</script>
