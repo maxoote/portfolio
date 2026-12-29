@@ -38,8 +38,12 @@ export const TOUS=P.concat(X);
 /* Liste : image, largeur/hauteur, cadrage, métiers */
 export const C={mue:['mue-rue',2.179,'50% 50%','Identité Print Web'],rcj:['rcj-ecran',1.85,'50% 50%','Identité Print'],print:['pr-substrat',1.5,'50% 50%','Print 3D'],viser:['vs-mire',1.777,'50% 50%','Vidéo Web'],anna:['an-escalier',0.817,'50% 50%','Print'],sth:['st-tournoi',0.707,'50% 50%','Print Photo'],itw:['itw-arbitre',1.789,'50% 50%','Vidéo'],maron:['mb-rue',1.897,'50% 50%','Identité Photo Motion']};
 export const fam={'Tous':'','Identité':'Identité','Print':'Print','Vidéo et motion':'Vidéo Motion','Web':'Web','Photo et 3D':'Photo 3D'};
-/* À propos : les métiers rangés dans l'identité */
-export const T=[['Print','Des affiches, des flyers, des catalogues, des kakémonos.',['print','anna','sth','rcj'],'pr-substrat'],['Motion, vidéo et 3D','Du montage, des logos animés, des rendus 3D.',['itw','viser','maron'],'ma-salle'],['Web','Des maquettes, puis le site.',['viser','graphit'],'vw-1']];
+/* À propos, ce que je fais : titre, liste, projet montré, image */
+export const T=[
+ ['Identité',['Logos','Couleurs et typos','Chartes graphiques','Direction artistique'],'mue','mue-logos'],
+ ['Print',['Affiches','Flyers','Catalogues','Kakémonos'],'print','pr-substrat'],
+ ['Vidéo, motion et 3D',['Interviews','Montage','Logos animés','Rendus 3D'],'itw','itw-arbitre'],
+ ['Web',['Maquettes','Sites','Webdoc'],'viser','vw-1']];
 
 /* Adresses, titres et descriptions pour Google, les IA et les partages */
 export const SITE='https://mandinmaxime.fr';

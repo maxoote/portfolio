@@ -1,7 +1,7 @@
 :root{color-scheme:light;--ink:#0b0b0b;--soft:#6f6f6f;--g:clamp(16px,1.6vw,32px)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:400 15px/1.4 "Hanken Grotesk Variable","Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+a,button{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 img,video{display:block}h1,h2,h3,p{margin:0;font-size:inherit;font-weight:400}ul{list-style:none;margin:0;padding:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -68,13 +68,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;co
 .wide{grid-template-columns:minmax(0,1fr)}.ab .da,.fh span{color:var(--soft)}
 /* Haut */
 #a1{margin:0 calc(-1*var(--g))}
-/* Métiers */
-#mets{position:relative;display:block}.tb{position:absolute;inset:0;width:100%;height:100%}.tin{position:relative;padding:clamp(70px,7vw,120px) 11% clamp(40px,4vw,70px)}
-.th{display:grid;gap:.5em;margin-bottom:clamp(24px,2.6vw,44px)}.th h3{font-weight:500;font-size:clamp(28px,3vw,54px);line-height:1.05;letter-spacing:-.02em}
-.ts{display:flex;column-gap:clamp(10px,1.4vw,24px)}.tm{flex:none;text-align:left}.tv{display:block;position:relative}.tv i{position:absolute;inset:0;background-size:cover;background-position:center}.tv svg{position:absolute;inset:0}
-.tl{display:block;margin-top:10px;font-weight:500;line-height:1.25;min-height:2.5em;color:#8b8b8b;transition:color .2s}.tm[aria-expanded=true] .tl,.tm:hover .tl{color:var(--ink)}
-.td{display:grid;margin-top:.5em}.td>div{grid-area:1/1;visibility:hidden;display:grid;gap:.5em}.td>div.on{visibility:visible}
-#mets [data-p]{border-bottom:1px solid;margin-right:.9em}
+/* Ce que je fais */
+#mets{display:block}.ba{max-width:none!important;font-size:clamp(25px,2.9vw,52px);line-height:1.16;letter-spacing:-.018em;margin-bottom:clamp(28px,3vw,54px)!important}
+.mt4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,30px)}.mt4 a{display:block}.mv{display:block;position:relative;aspect-ratio:4/3;transition:scale .3s}.mt4 a:hover .mv{scale:1.02}.mv i{display:block;background-size:cover;background-position:center}.mv svg{position:absolute;inset:0}
+.mt4 h3{font-weight:500;margin:.8em 0 .45em;line-height:1.2}.mt4 li{color:var(--soft)}.mt4 u{display:block;margin-top:.7em;text-underline-offset:.25em;text-decoration-thickness:1px}
+/* Passages d'une page à l'autre */
+#page.passe{opacity:0!important;transition:none}#page.vite{transition:opacity .13s,visibility 0s .13s}#vol{position:fixed;inset:0;z-index:25;pointer-events:none;transition:opacity .3s}#vol.fini{opacity:0}#vol b{position:absolute;inset:0;background:#fff;opacity:0}#vol .vi{position:absolute;left:0;top:0;display:block;will-change:transform}#vol i{display:block;background-size:cover;background-position:center}#vol svg{position:absolute;inset:0}
 /* Parcours à l'échelle : --t est la largeur d'un mois. Le stage fait vraiment 10 semaines, l'alternance un an, le BUT trois ans. */
 .tl0{position:relative;font-size:clamp(14px,1.05vw,19px);line-height:1.36}.tl0 p{margin:.4em 0 0}.tl0 b{font-weight:500}.tl0 .da{display:block}
 .ax{position:relative;height:1.8em;color:var(--soft)}.ax span{position:absolute;left:calc(var(--x0) + var(--m)*var(--t));white-space:nowrap}
@@ -85,7 +84,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;co
 .parc>div{container-type:inline-size}.ded{container-type:normal}
 .ded{display:grid;grid-template-columns:76.2cqw 1fr}.ded .ax{grid-column:1/-1}.gm{position:relative;height:clamp(330px,30cqw,560px)}.gm>svg{position:absolute;inset:0;width:100%;height:100%}.nx{color:#d2d2d2}.nx .gi{color:var(--ink);position:relative;padding:var(--y) 17% 0}
 .bt{position:absolute;left:calc(var(--x0) + 1.6*var(--t));top:var(--y);width:calc(14*var(--t))}.bt h3,.nx h3{font-weight:500;font-size:1.35em;line-height:1.12;letter-spacing:-.01em}.mt{position:absolute;inset:23% 15% auto}
-@media(max-width:900px){.tin{padding-inline:15%}}
+
 /* Liens et parties des pages projet */
 #ct a.ext{display:inline-block;padding:10px 14px;border:1px solid var(--ink)}#ct a.ext:hover{background:var(--ink);color:#fff}#ct dd a{border-bottom:1px solid}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 3vw;padding:clamp(40px,7vh,90px) 0 clamp(14px,2vh,26px);font-size:clamp(16px,1.2vw,21px);line-height:1.42}.hd h2{font-weight:500;font-size:clamp(26px,2.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0}.hd p{margin:0;max-width:36em}
@@ -95,4 +94,4 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 24px;co
 @media(max-width:700px){.ab{grid-template-columns:minmax(0,1fr)}#a1{height:62vw}}
 #pile,#barre{display:none}
 
-.pu,.mh{display:none}.ax b{font-weight:500;color:var(--ink)}.ax i{font-style:normal}
+.ax b{font-weight:500;color:var(--ink)}.ax i{font-style:normal}
