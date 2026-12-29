@@ -6,7 +6,7 @@ const q=t=>t.replace(/"/g,'&quot;');
 export const med=(f,a='',tot)=>f.startsWith('v-')?`<video src="/img/${f}.mp4" poster="${src(f)}" muted loop playsinline preload="none" aria-label="${q(alt(f))}" ${a}></video>`
   :`<img src="${src(f)}" srcset="/img/m-${f}.webp 800w, ${src(f)} 1700w" sizes="(max-width:759px) 100vw, 62vw" alt="${q(alt(f))}" ${tot?'fetchpriority="high"':'loading="lazy"'} decoding="async" ${a}>`;
 /* Un nom devient un lien dès que l'adresse est connue */
-export const who=b=>typeof b==='string'?b:b.map(x=>typeof x==='string'?`(${x})`:x[1]?`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`:x[0]).join(', ').replace(', (',' (');
+export const who=b=>typeof b==='string'?b:b.map(x=>typeof x==='string'?`(${x})`:x[1]?`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`:x[0]).join(', ').replaceAll(', (',' (');
 export const card=p=>{const [f,r,o]=C[p.k];return `<a class="ca" href="${adr(p.k)}" data-k="${p.k}" style="--r:${r}"><span class="im"><img src="/img/m-${f}.webp" srcset="/img/m-${f}.webp 800w, ${src(f)} 1700w" sizes="(max-width:759px) 100vw, 40vw" alt="${q(alt(f)||p.t)}" loading="lazy" decoding="async" style="object-position:${o}"></span><span class="li2"><span>${p.t}</span><span class="ph">${p.g}</span></span></a>`};
 /* Range les projets en lignes égales. Sur téléphone, un par ligne, et les formats debout par deux. */
 export function lignes(mob){
