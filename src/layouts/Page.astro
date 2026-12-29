@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/hanken-grotesk';
+import police from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import '../styles/site.css';
+import '../styles/mobile.css';
+import {SITE} from '../data/site.js';
+import {entete, accueil, apropos, livre} from '../lib/rendu.js';
+
+/* Une seule structure pour toutes les adresses : l'accueil, un projet ou À propos. */
+const {titre, desc, chemin, image='/og-image.png', p=null, ab=false, ld=[]} = Astro.props;
+const url = SITE + chemin, img = SITE + image, home = !p && !ab;
+const moi = {'@type':'Person','@id':SITE+'/#maxime',name:'Maxime Mandin',url:SITE+'/',image:SITE+'/img/vs-reve.webp',jobTitle:'Graphiste',email:'maxime@mandinmaxime.fr',
+  description:"Graphiste à Laval, étudiant en BUT MMI et en alternance à l'UIMM Mayenne.",
+  address:{'@type':'PostalAddress',addressLocality:'Laval',addressRegion:'Pays de la Loire',addressCountry:'FR'},
+  affiliation:{'@type':'CollegeOrUniversity',name:'IUT de Laval, Le Mans Université'},worksFor:{'@type':'Organization',name:'UIMM Mayenne'},
+  knowsAbout:['Graphisme','Identité visuelle','Affiche','Direction artistique','Motion design','Vidéo','Web design','Tir sportif'],
+  sameAs:['https://www.instagram.com/mdn.maxime/','https://www.linkedin.com/in/maxime-mandin']};
+const partie = ab ? apropos().replace('<article id="about"', '<article id="about" class="on"') : '<template id="modele">' + apropos() + '</template>';
+const site = {'@type':'WebSite','@id':SITE+'/#site',url:SITE+'/',name:'Maxime Mandin',inLanguage:'fr-FR',author:{'@id':SITE+'/#maxime'}};
+const json = JSON.stringify({'@context':'https://schema.org','@graph':[moi,site,...ld]}).replace(/</g,'\\u003c');
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{titre}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content={p ? 'article' : 'website'}>
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Maxime Mandin">
+<meta property="og:title" content={titre}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={img}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href={police} as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" is:inline set:html={json} />
+</head>
+<body>
+<Fragment set:html={entete(home)} />
+<main>
+<Fragment set:html={accueil(home)} />
+<article id="page" class={p ? 'on' : ''} tabindex="-1" aria-label="Projet"><div id="book" set:html={p ? livre(p) : ''} /><div id="dock" aria-label="Images du projet"></div><button id="shut">Fermer</button><div class="keys" aria-hidden="true"><kbd class="kb" data-k="ArrowUp">↑</kbd><kbd class="kb" data-k="ArrowDown">↓</kbd><span class="kb">défiler</span><kbd data-k="ArrowLeft">←</kbd><kbd data-k="ArrowRight">→</kbd><span class="kb">changer de projet</span><kbd data-k="Escape">Échap</kbd><span>fermer</span></div></article>
+<Fragment set:html={partie} />
+</main>
+<script>import '../scripts/site.js';</script>
+</body>
+</html>

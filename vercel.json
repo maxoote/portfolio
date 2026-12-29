@@ -1,4 +1,88 @@
 {
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects/mue",
+      "destination": "/projets/mue",
+      "permanent": true
+    },
+    {
+      "source": "/projects/interviews-fftir",
+      "destination": "/projets/premieres-interviews",
+      "permanent": true
+    },
+    {
+      "source": "/projects/sth",
+      "destination": "/projets/societe-de-tir-herbretaise",
+      "permanent": true
+    },
+    {
+      "source": "/projects/maron-bouillie",
+      "destination": "/projets/maron-bouillie",
+      "permanent": true
+    },
+    {
+      "source": "/projects/anna-partout",
+      "destination": "/projets/anna-partout",
+      "permanent": true
+    },
+    {
+      "source": "/projects/unsorted-print",
+      "destination": "/projets/unsorted-print",
+      "permanent": true
+    },
+    {
+      "source": "/projects/matrice",
+      "destination": "/projets/unsorted-print",
+      "permanent": true
+    },
+    {
+      "source": "/projects/unsorted-pics",
+      "destination": "/projets/unsorted-print",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:p*",
+      "destination": "/#projets",
+      "permanent": false
+    },
+    {
+      "source": "/projets",
+      "destination": "/#projets",
+      "permanent": false
+    },
+    {
+      "source": "/main",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/catalogue",
+      "destination": "/#projets",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/a-propos",
+      "permanent": true
+    },
+    {
+      "source": "/outils",
+      "destination": "/a-propos",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
 }

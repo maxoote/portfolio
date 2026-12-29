@@ -1,0 +1,5 @@
+---
+import Page from '../layouts/Page.astro';
+import {TITRE_A, DESC_A, SITE} from '../data/site.js';
+---
+<Page titre={TITRE_A} desc={DESC_A} chemin="/a-propos" ab={true} ld={[{'@type':'ProfilePage',url:SITE+'/a-propos',name:TITRE_A,inLanguage:'fr-FR',mainEntity:{'@id':SITE+'/#maxime'}}]} />

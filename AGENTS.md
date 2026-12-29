@@ -10,7 +10,7 @@ En fin de session, mets à jour la carte (état, prochaine étape, date) et dis 
 
 ## Technique
 
-- Astro, React, Tailwind. Déployé sur Vercel à chaque push sur `main`.
+- Astro, sans React ni Tailwind. Textes et projets dans `src/data/site.js`, page unique dans `src/layouts/Page.astro`, téléphone dans `src/styles/mobile.css`. L'ancien site est dans la branche `ancien-site`. Déployé sur Vercel à chaque push sur `main`.
 - Commandes : `npm run dev`, `npm run build`, `npm run preview`, `npm run lint`.
 - Les grosses vidéos sont en Git LFS.
 - Le sous-dossier `viser/` vit dans `public/` pour que Vercel le déploie.
