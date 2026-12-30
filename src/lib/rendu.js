@@ -26,7 +26,7 @@ export function voisins(p){const i=P.indexOf(p),n=P.length;return i<0?[P[0],P[n-
 export function livre(p){
   const [nx,pv]=voisins(p);
   return `<div id="strip"><div id="cover">${noir}<div id="ct" tabindex="0"><h1>${p.t}</h1>${p.b.map(b=>`<p>${b}</p>`).join('')}${p.u?`<p><a class="ext" href="${p.u[1]}" target="_blank" rel="noopener">${p.u[0]}</a></p>`:''}<dl>${p.i.map(([a,b])=>`<div><dt>${a}</dt><dd>${who(b)}</dd></div>`).join('')}</dl></div></div><div id="flow">`+door('prev','Précédent',pv)
-   +p.m.map(([f,r,s],j)=>`${p.h&&p.h[j]?`<div class="hd" data-j="${j}"><h2>${p.h[j][0]}</h2><p>${p.h[j][1]}</p></div>`:''}<figure class="pg" style="--r:${r}">${p.go&&p.go.includes(f)?`<a class="lk" href="${p.u[1]}" target="_blank" rel="noopener"><span>${p.u[0]}</span></a>`:''}${med(f,s==='son'?'data-s':s?'controls':'',j===0)}${s==='son'?'<button class="son${f==='v-st-dep'?' dr':''}">Activer le son</button>':''}</figure>`).join('')
+   +p.m.map(([f,r,s],j)=>`${p.h&&p.h[j]?`<div class="hd" data-j="${j}"><h2>${p.h[j][0]}</h2><p>${p.h[j][1]}</p></div>`:''}<figure class="pg" style="--r:${r}">${p.go&&p.go.includes(f)?`<a class="lk" href="${p.u[1]}" target="_blank" rel="noopener"><span>${p.u[0]}</span></a>`:''}${med(f,s==='son'?'data-s':s?'controls':'',j===0)}${s==='son'?'<button class="son'+(f==='v-st-dep'?' dr':'')+'">Activer le son</button>':''}</figure>`).join('')
    +door('end','Suivant',nx)+'</div></div>';
 }
 /* Ce que je fais : quatre M, une image, un titre et une liste courte */
