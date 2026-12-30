@@ -216,7 +216,7 @@ function bind(p){
   $$('.go').forEach(b=>{if(!bas){if(b.id==='prev')return;const k=ALL.find(q=>adr(q.k)===b.getAttribute('href')), w=b.clientWidth-2*parseFloat(getComputedStyle(b).paddingLeft), h=Math.min(w/ratio(k.k),w*.62);b.querySelector('i').style.backgroundImage=`url(/img/m-${k.w}.webp)`;slab(b.querySelector('.fr'),b.querySelector('svg'),h,w,h/1.7,.36,true);return}const w=Math.min(300,innerWidth*.5,b.offsetWidth*.72);slab(b.querySelector('.fr'),b.querySelector('svg'),w*.6,w,w*.2,.42,true)});
   dock.innerHTML=p.m.map(([f],j)=>`<button aria-label="Page ${j+1}"><i style="background-image:url(/img/m-${f}.webp)"></i><svg aria-hidden="true"><path fill="#0b0b0b"/></svg></button>`).join('');
   const pg=$$('.pg');$$('#dock button').forEach((b,j)=>{b.pg=pg[j];b.onclick=()=>book.scrollTo({top:stop(pg[j]),behavior:still?'auto':'smooth'})});
-  $$('#book video').forEach(v=>see.observe(v));
+  $$('#book video:not([controls])').forEach(v=>see.observe(v));
   $$('.son').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;v.muted=!v.muted;b.textContent=v.muted?'Activer le son':'Couper le son';if(!v.muted&&v.dataset.s!=='1'){v.dataset.s='1';v.currentTime=0}v.play().catch(()=>{})});
   cover();book.scrollTo(0,home0());spines();
 }
